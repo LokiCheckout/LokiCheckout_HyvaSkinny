@@ -12,9 +12,10 @@
 <!-- badges.specs.end -->
 
 
-**This Magento 2 module is an add-on package to the LokiCheckout. It is meant to remove as many Hyva theme elements from the checkout as
-possible, without breaking functionality. See this module more as an ongoing experiment. Perhaps, what you could do is
-copy the changes from this module to your own custom theme for better maintenance.**
+This add-on simplifies the Hyvä header on Loki Checkout. It keeps the logo and
+any content in the header's `additional` slot, hides the newsletter signup and
+currency switcher, and leaves Hyvä's checkout scripts in place. It does not
+change the cart, other storefront pages, or non-Hyvä themes.
 
 ## Installation
 Install this package via composer:
@@ -25,8 +26,32 @@ composer require loki-checkout/magento2-hyva-skinny
 Next, enable this module:
 ```bash
 bin/magento module:enable LokiCheckout_HyvaSkinny
+bin/magento setup:upgrade
 ```
 
+Rebuild and deploy your theme's Tailwind CSS using your normal Hyvä deployment
+process, then clean the Magento caches.
+
+## Store-view configuration and rollback
+
+Go to **Stores → Configuration → Loki → Loki Checkout → Hyvä Skinny** and set
+**Enable Skinny Checkout**. The default is **Yes**. To restore the standard
+Hyvä header and layout in one store view, select that view, clear the inheritance
+checkbox and select **No**. Other store views keep their own settings.
+
+The configuration path is `loki_checkout/hyva_skinny/enable`. Set it to **No**
+at the default scope to turn Skinny off for all views that inherit that value;
+remove or update any explicit overrides separately.
+
+## Theme compatibility
+
+`Hyva/default-csp` is the supported theme baseline. Verify the header, checkout,
+and production-built CSS on any custom child theme before enabling Skinny there.
+The add-on requires Loki Checkout Core 2.4 or newer within the 2.x series.
+The module replaces the `header-content` block's template; it does not preserve
+custom header elements outside the `logo` and `additional` child aliases.
+
+[Acceptance criteria](stories/skinny-checkout.md)
 
 ## Current status
 
